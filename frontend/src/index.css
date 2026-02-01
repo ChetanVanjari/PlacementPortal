@@ -1,0 +1,312 @@
+/* Global Styles - Sage Green Theme */
+/* Color Palette: #819A91, #A7C1A8, #D1D8BE, #EEEFE0 */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --color-primary: #819A91;
+  --color-primary-light: #A7C1A8;
+  --color-secondary: #D1D8BE;
+  --color-cream: #EEEFE0;
+  --color-dark: #2D3A36;
+  --color-darker: #1a2420;
+  --color-success: #6B8F71;
+  --color-warning: #D4A574;
+  --color-error: #C17B7B;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Animated Gradient Background - Sage Theme */
+.auth-background {
+  min-height: 100vh;
+  background: linear-gradient(-45deg, #1a2420, #2D3A36, #3D4A45, #2D3A36);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes gradientBG {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Floating Orbs - Sage Colors */
+.auth-background::before,
+.auth-background::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.4;
+  animation: float 6s ease-in-out infinite;
+}
+
+.auth-background::before {
+  width: 400px;
+  height: 400px;
+  background: linear-gradient(135deg, #819A91 0%, #A7C1A8 100%);
+  top: -100px;
+  left: -100px;
+}
+
+.auth-background::after {
+  width: 300px;
+  height: 300px;
+  background: linear-gradient(135deg, #D1D8BE 0%, #EEEFE0 100%);
+  bottom: -50px;
+  right: -50px;
+  animation-delay: -3s;
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  33% {
+    transform: translate(30px, -30px) rotate(5deg);
+  }
+
+  66% {
+    transform: translate(-20px, 20px) rotate(-5deg);
+  }
+}
+
+/* Glassmorphism Card - Sage Theme */
+.glass-card {
+  background: rgba(238, 239, 224, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(167, 193, 168, 0.2);
+  border-radius: 24px;
+  box-shadow:
+    0 25px 45px rgba(0, 0, 0, 0.15),
+    inset 0 0 0 1px rgba(238, 239, 224, 0.05);
+}
+
+/* Input Styles - Sage Theme */
+.custom-input {
+  background: rgba(238, 239, 224, 0.08) !important;
+  border: 1px solid rgba(167, 193, 168, 0.2) !important;
+  border-radius: 12px !important;
+  color: var(--color-cream) !important;
+  transition: all 0.3s ease !important;
+}
+
+.custom-input:hover {
+  border-color: rgba(129, 154, 145, 0.5) !important;
+  background: rgba(238, 239, 224, 0.12) !important;
+}
+
+.custom-input:focus-within {
+  border-color: #819A91 !important;
+  box-shadow: 0 0 0 4px rgba(129, 154, 145, 0.2) !important;
+}
+
+/* Button Styles - Sage Gradient */
+.gradient-btn {
+  background: linear-gradient(135deg, #819A91 0%, #6B8F71 100%) !important;
+  border: none !important;
+  border-radius: 12px !important;
+  padding: 14px 28px !important;
+  font-weight: 600 !important;
+  font-size: 16px !important;
+  text-transform: none !important;
+  color: #EEEFE0 !important;
+  box-shadow: 0 8px 32px rgba(129, 154, 145, 0.35) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.gradient-btn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 12px 40px rgba(129, 154, 145, 0.5) !important;
+  background: linear-gradient(135deg, #A7C1A8 0%, #819A91 100%) !important;
+}
+
+.gradient-btn:active {
+  transform: translateY(0) !important;
+}
+
+/* Logo Animation */
+.logo-icon {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Fade In Animation */
+.fade-in {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Link Hover Effect - Sage */
+.animated-link {
+  position: relative;
+  color: #A7C1A8;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.animated-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -2px;
+  left: 0;
+  background: linear-gradient(90deg, #819A91, #A7C1A8);
+  transition: width 0.3s ease;
+}
+
+.animated-link:hover::after {
+  width: 100%;
+}
+
+/* Role Card - Sage Theme */
+.role-card {
+  background: rgba(238, 239, 224, 0.05);
+  border: 2px solid rgba(167, 193, 168, 0.15);
+  border-radius: 16px;
+  padding: 24px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.role-card:hover {
+  border-color: rgba(129, 154, 145, 0.5);
+  background: rgba(129, 154, 145, 0.15);
+  transform: translateY(-4px);
+}
+
+.role-card.selected {
+  border-color: #819A91;
+  background: rgba(129, 154, 145, 0.2);
+  box-shadow: 0 0 0 4px rgba(129, 154, 145, 0.2);
+}
+
+/* Password Strength - Sage Colors */
+.password-strength {
+  display: flex;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.strength-bar {
+  height: 4px;
+  flex: 1;
+  border-radius: 2px;
+  background: rgba(238, 239, 224, 0.1);
+  transition: all 0.3s ease;
+}
+
+.strength-bar.weak {
+  background: #C17B7B;
+}
+
+.strength-bar.medium {
+  background: #D4A574;
+}
+
+.strength-bar.strong {
+  background: #6B8F71;
+}
+
+/* Particles - Sage */
+.particles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba(167, 193, 168, 0.4);
+  border-radius: 50%;
+  animation: particleFloat 20s linear infinite;
+}
+
+@keyframes particleFloat {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* Scrollbar - Sage Theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(45, 58, 54, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #819A91;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A7C1A8;
+}
