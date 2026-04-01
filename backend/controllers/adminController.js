@@ -197,8 +197,8 @@ exports.createPlacement = async (req, res) => {
             package: placementPackage,
             placement_year,
             is_featured,
-            student_name,
-            department
+            student_name: manualName,
+            department: manualDept
         } = req.body;
 
         // Validate required fields
@@ -208,21 +208,36 @@ exports.createPlacement = async (req, res) => {
 
         let studentPhotoUrl = null;
         let validStudentId = null;
+        let finalStudentName = manualName || null;
+        let finalDepartment = manualDept || null;
 
-        // If student_id is provided, verify it exists
+        // If student_id is provided, verify it exists or find by enrollment
         if (student_id) {
-            const student = await Student.findByPk(student_id);
-            if (student) {
-                validStudentId = student_id;
-                studentPhotoUrl = student.photo_url;
+            // Check if it's a valid UUID format
+            const isUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(student_id);
+            
+            let student = null;
+            if (isUUID) {
+                student = await Student.findByPk(student_id);
+            } else {
+                // If not UUID, assume it's an enrollment number
+                student = await Student.findOne({ where: { enrollment_number: student_id } });
             }
-            // If student not found but ID was provided, continue without linking
+
+            if (student) {
+                validStudentId = student.id;
+                studentPhotoUrl = student.photo_url;
+                finalStudentName = student.full_name;
+                finalDepartment = student.department;
+            }
         }
 
         const placement = await Placement.create({
             student_id: validStudentId,
             job_id: job_id || null,
             company_name,
+            student_name: finalStudentName,
+            department: finalDepartment,
             package: placementPackage,
             placement_year: placement_year || new Date().getFullYear(),
             student_photo_url: studentPhotoUrl,

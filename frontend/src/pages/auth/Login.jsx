@@ -123,11 +123,43 @@ const Login = () => {
                     </Box>
 
                     {/* Demo Accounts */}
-                    <Box sx={{ mt: 4, p: 2, borderRadius: 2, background: 'rgba(129, 154, 145, 0.15)', border: '1px solid rgba(129, 154, 145, 0.25)' }}>
-                        <Typography variant="caption" sx={{ color: 'rgba(238, 239, 224, 0.5)', display: 'block', mb: 1 }}>Demo Accounts:</Typography>
-                        <Typography variant="caption" sx={{ color: 'rgba(238, 239, 224, 0.7)', display: 'block' }}>Admin: admin@gmail.com (pass: admin@123)</Typography>
-                        <Typography variant="caption" sx={{ color: 'rgba(238, 239, 224, 0.7)', display: 'block' }}>Student: student1@placement.edu (pass: Test1234)</Typography>
-                        <Typography variant="caption" sx={{ color: 'rgba(238, 239, 224, 0.7)', display: 'block' }}>Recruiter: recruiter1@google.com (pass: Test1234)</Typography>
+                    <Box sx={{ mt: 4, p: 2, borderRadius: 3, background: 'rgba(129, 154, 145, 0.1)', border: '1px solid rgba(129, 154, 145, 0.2)' }}>
+                        <Typography variant="subtitle2" sx={{ color: '#A7C1A8', mb: 1.5, fontWeight: 600, display: 'flex', alignItems: 'center', gap: 1 }}>
+                            <Lock sx={{ fontSize: 16 }} /> Demo Accounts (Click to Fill)
+                        </Typography>
+                        
+                        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
+                            {[
+                                { label: 'Admin', email: 'admin@gmail.com', pass: 'admin@123', color: '#B5C9C0' },
+                                { label: 'Student', email: 'student1@placement.edu', pass: 'Test1234', color: '#A7C1A8' },
+                                { label: 'Recruiter', email: 'recruiter1@google.com', pass: 'Test1234', color: '#819A91' },
+                                { label: 'TCS', email: 'hr@tcs.com', pass: 'Test1234', color: '#6B8F71' },
+                                { label: 'Wipro', email: 'hr@wipro.com', pass: 'Test@12345', color: '#5E7D63' }
+                            ].map((acc) => (
+                                <Box key={acc.label} sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 2 }}>
+                                    <Box>
+                                        <Typography variant="caption" sx={{ color: acc.color, fontWeight: 700, display: 'block' }}>{acc.label}:</Typography>
+                                        <Typography variant="caption" sx={{ color: 'rgba(238, 239, 224, 0.6) #EEEFE0', fontSize: '0.7rem' }}>{acc.email} ({acc.pass})</Typography>
+                                    </Box>
+                                    <Button
+                                        size="small"
+                                        onClick={() => { setEmail(acc.email); setPassword(acc.pass); }}
+                                        sx={{
+                                            minWidth: '60px',
+                                            height: '24px',
+                                            fontSize: '0.65rem',
+                                            color: '#EEEFE0',
+                                            background: 'rgba(129, 154, 145, 0.2)',
+                                            borderRadius: '6px',
+                                            textTransform: 'none',
+                                            '&:hover': { background: acc.color, color: '#1A1D1A' }
+                                        }}
+                                    >
+                                        Fill
+                                    </Button>
+                                </Box>
+                            ))}
+                        </Box>
                     </Box>
                 </Box>
             </Container>

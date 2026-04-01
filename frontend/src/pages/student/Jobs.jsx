@@ -179,75 +179,145 @@ const Jobs = () => {
                         />
                     )}
                 </Box>
-                <Grid container spacing={2} alignItems="center">
-                    <Grid item xs={12} sm={6} md={4}>
-                        <TextField
-                            fullWidth
-                            size="small"
-                            placeholder="Search by job title, company, or skills..."
-                            value={filters.search}
-                            onChange={(e) => setFilters({ ...filters, search: e.target.value })}
-                            InputProps={{
-                                startAdornment: (
-                                    <InputAdornment position="start">
-                                        <Search sx={{ color: 'rgba(238, 239, 224, 0.3)' }} />
-                                    </InputAdornment>
-                                ),
-                                className: 'custom-input'
-                            }}
+                <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap', alignItems: 'center' }}>
+                    {/* Search Field */}
+                    <TextField
+                        size="small"
+                        placeholder="Search by job title, company, or skills..."
+                        value={filters.search}
+                        onChange={(e) => setFilters({ ...filters, search: e.target.value })}
+                        InputProps={{
+                            startAdornment: (
+                                <InputAdornment position="start">
+                                    <Search sx={{ color: 'rgba(238, 239, 224, 0.4)', fontSize: 18 }} />
+                                </InputAdornment>
+                            ),
+                            sx: { color: '#EEEFE0' }
+                        }}
+                        sx={{
+                            flex: '1 1 260px',
+                            minWidth: 220,
+                            '& .MuiOutlinedInput-root': {
+                                borderRadius: 2,
+                                bgcolor: 'rgba(238, 239, 224, 0.05)',
+                                '& fieldset': { borderColor: 'rgba(167, 193, 168, 0.2)' },
+                                '&:hover fieldset': { borderColor: 'rgba(167, 193, 168, 0.4)' },
+                                '&.Mui-focused fieldset': { borderColor: '#819A91' },
+                            },
+                            '& .MuiInputBase-input': { color: '#EEEFE0' },
+                            '& .MuiInputBase-input::placeholder': { color: 'rgba(238, 239, 224, 0.4)', opacity: 1 }
+                        }}
+                    />
+
+                    {/* Job Type Dropdown */}
+                    <FormControl 
+                        size="small"
+                        sx={{ flex: '0 0 160px', minWidth: 160 }}
+                    >
+                        <InputLabel
+                            id="job-type-label"
                             sx={{
-                                '& .MuiOutlinedInput-root': {
-                                    borderRadius: 2,
-                                    bgcolor: 'rgba(238, 239, 224, 0.05)'
+                                color: 'rgba(238, 239, 224, 0.5)',
+                                '&.Mui-focused': { color: '#819A91' },
+                                '&.MuiInputLabel-shrink': { color: '#A7C1A8' }
+                            }}
+                        >
+                            Job Type
+                        </InputLabel>
+                        <Select
+                            labelId="job-type-label"
+                            value={filters.job_type}
+                            label="Job Type"
+                            onChange={(e) => setFilters({ ...filters, job_type: e.target.value })}
+                            sx={{
+                                width: '100%',
+                                borderRadius: 2,
+                                bgcolor: 'rgba(238, 239, 224, 0.05)',
+                                color: '#EEEFE0',
+                                '& .MuiSelect-select': { color: '#EEEFE0' },
+                                '& .MuiOutlinedInput-notchedOutline': { borderColor: 'rgba(167, 193, 168, 0.2)' },
+                                '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: 'rgba(167, 193, 168, 0.4)' },
+                                '&.Mui-focused .MuiOutlinedInput-notchedOutline': { borderColor: '#819A91' },
+                                '& .MuiSvgIcon-root': { color: 'rgba(238, 239, 224, 0.6)' }
+                            }}
+                            MenuProps={{
+                                PaperProps: {
+                                    sx: {
+                                        bgcolor: '#1E2D27',
+                                        border: '1px solid rgba(167, 193, 168, 0.2)',
+                                        borderRadius: 2,
+                                        mt: 0.5,
+                                        '& .MuiMenuItem-root': {
+                                            color: '#EEEFE0',
+                                            '&:hover': { bgcolor: 'rgba(129, 154, 145, 0.15)' },
+                                            '&.Mui-selected': { bgcolor: 'rgba(129, 154, 145, 0.25)', color: '#A7C1A8' }
+                                        }
+                                    }
                                 }
                             }}
-                        />
-                    </Grid>
-                    <Grid item xs={12} sm={6} md={3}>
-                        <FormControl fullWidth size="small">
-                            <InputLabel sx={{ color: 'rgba(238, 239, 224, 0.5)' }}>Job Type</InputLabel>
-                            <Select
-                                value={filters.job_type}
-                                label="Job Type"
-                                onChange={(e) => setFilters({ ...filters, job_type: e.target.value })}
-                                sx={{
-                                    borderRadius: 2,
-                                    bgcolor: 'rgba(238, 239, 224, 0.05)',
-                                    '& .MuiOutlinedInput-notchedOutline': {
-                                        borderColor: 'rgba(167, 193, 168, 0.2)'
+                        >
+                            <MenuItem value="">All Types</MenuItem>
+                            <MenuItem value="full-time">Full Time</MenuItem>
+                            <MenuItem value="internship">Internship</MenuItem>
+                            <MenuItem value="part-time">Part Time</MenuItem>
+                        </Select>
+                    </FormControl>
+
+                    {/* Location Dropdown */}
+                    <FormControl 
+                        size="small"
+                        sx={{ flex: '0 0 160px', minWidth: 160 }}
+                    >
+                        <InputLabel
+                            id="location-label"
+                            sx={{
+                                color: 'rgba(238, 239, 224, 0.5)',
+                                '&.Mui-focused': { color: '#819A91' },
+                                '&.MuiInputLabel-shrink': { color: '#A7C1A8' }
+                            }}
+                        >
+                            Location
+                        </InputLabel>
+                        <Select
+                            labelId="location-label"
+                            value={filters.location}
+                            label="Location"
+                            onChange={(e) => setFilters({ ...filters, location: e.target.value })}
+                            sx={{
+                                width: '100%',
+                                borderRadius: 2,
+                                bgcolor: 'rgba(238, 239, 224, 0.05)',
+                                color: '#EEEFE0',
+                                '& .MuiSelect-select': { color: '#EEEFE0' },
+                                '& .MuiOutlinedInput-notchedOutline': { borderColor: 'rgba(167, 193, 168, 0.2)' },
+                                '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: 'rgba(167, 193, 168, 0.4)' },
+                                '&.Mui-focused .MuiOutlinedInput-notchedOutline': { borderColor: '#819A91' },
+                                '& .MuiSvgIcon-root': { color: 'rgba(238, 239, 224, 0.6)' }
+                            }}
+                            MenuProps={{
+                                PaperProps: {
+                                    sx: {
+                                        bgcolor: '#1E2D27',
+                                        border: '1px solid rgba(167, 193, 168, 0.2)',
+                                        borderRadius: 2,
+                                        mt: 0.5,
+                                        maxHeight: 240,
+                                        '& .MuiMenuItem-root': {
+                                            color: '#EEEFE0',
+                                            '&:hover': { bgcolor: 'rgba(129, 154, 145, 0.15)' },
+                                            '&.Mui-selected': { bgcolor: 'rgba(129, 154, 145, 0.25)', color: '#A7C1A8' }
+                                        }
                                     }
-                                }}
-                            >
-                                <MenuItem value="">All Types</MenuItem>
-                                <MenuItem value="full-time">Full Time</MenuItem>
-                                <MenuItem value="internship">Internship</MenuItem>
-                                <MenuItem value="part-time">Part Time</MenuItem>
-                            </Select>
-                        </FormControl>
-                    </Grid>
-                    <Grid item xs={12} sm={6} md={3}>
-                        <FormControl fullWidth size="small">
-                            <InputLabel sx={{ color: 'rgba(238, 239, 224, 0.5)' }}>Location</InputLabel>
-                            <Select
-                                value={filters.location}
-                                label="Location"
-                                onChange={(e) => setFilters({ ...filters, location: e.target.value })}
-                                sx={{
-                                    borderRadius: 2,
-                                    bgcolor: 'rgba(238, 239, 224, 0.05)',
-                                    '& .MuiOutlinedInput-notchedOutline': {
-                                        borderColor: 'rgba(167, 193, 168, 0.2)'
-                                    }
-                                }}
-                            >
-                                <MenuItem value="">All Locations</MenuItem>
-                                {uniqueLocations.map(loc => (
-                                    <MenuItem key={loc} value={loc}>{loc}</MenuItem>
-                                ))}
-                            </Select>
-                        </FormControl>
-                    </Grid>
-                </Grid>
+                                }
+                            }}
+                        >
+                            <MenuItem value="">All Locations</MenuItem>
+                            {uniqueLocations.map(loc => (
+                                <MenuItem key={loc} value={loc}>{loc}</MenuItem>
+                            ))}
+                        </Select>
+                    </FormControl>
+                </Box>
                 <Box sx={{ mt: 2, display: 'flex', justifyContent: 'flex-end' }}>
                     <Typography variant="body2" sx={{ color: 'rgba(238, 239, 224, 0.5)' }}>
                         Showing {filteredJobs.length} of {jobs.length} jobs

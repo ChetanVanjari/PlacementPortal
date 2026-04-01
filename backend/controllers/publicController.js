@@ -27,6 +27,7 @@ exports.getPlacementGallery = async (req, res) => {
 
         const options = {
             where,
+            attributes: ['id', 'student_id', 'job_id', 'company_name', 'student_name', 'department', 'package', 'placement_year', 'student_photo_url', 'is_featured'],
             include: [{
                 model: Student,
                 as: 'student',
@@ -59,6 +60,7 @@ exports.getPlacementsByYear = async (req, res) => {
 
         const placements = await Placement.findAll({
             where: { placement_year: year },
+            attributes: ['id', 'student_id', 'job_id', 'company_name', 'student_name', 'department', 'package', 'placement_year', 'student_photo_url', 'is_featured'],
             include: [{
                 model: Student,
                 as: 'student',

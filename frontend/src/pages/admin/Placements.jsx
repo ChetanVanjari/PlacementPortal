@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Box, Typography, Paper, CircularProgress, Grid, Card, CardContent, Button, TextField, Dialog, DialogTitle, DialogContent, DialogActions, Alert, FormControl, InputLabel, Select, MenuItem, Avatar, Checkbox, FormControlLabel } from '@mui/material';
-import { EmojiEvents, Add, Business } from '@mui/icons-material';
+import { EmojiEvents, Add, Business, Star } from '@mui/icons-material';
 import { adminService, publicService } from '../../services';
 
 const Placements = () => {
@@ -8,7 +8,15 @@ const Placements = () => {
     const [loading, setLoading] = useState(true);
     const [dialogOpen, setDialogOpen] = useState(false);
     const [message, setMessage] = useState({ type: '', text: '' });
-    const [formData, setFormData] = useState({ student_id: '', company_name: '', package: '', placement_year: new Date().getFullYear(), is_featured: false });
+    const [formData, setFormData] = useState({ 
+        student_id: '', 
+        company_name: '', 
+        student_name: '', 
+        department: '', 
+        package: '', 
+        placement_year: new Date().getFullYear(), 
+        is_featured: false 
+    });
     const [students, setStudents] = useState([]);
     const [submitting, setSubmitting] = useState(false);
 
@@ -29,16 +37,25 @@ const Placements = () => {
     };
 
     const handleCreate = async () => {
+        // Validation: If no student_id, then name and department are required
         if (!formData.company_name || !formData.package) {
             setMessage({ type: 'error', text: 'Please fill all required fields' });
             return;
         }
+
+        if (!formData.student_id && (!formData.student_name || !formData.department)) {
+            setMessage({ type: 'error', text: 'Student Name and Department are required if Student ID is not provided' });
+            return;
+        }
+
         setSubmitting(true);
         try {
             const payload = {
                 student_id: formData.student_id || null,
                 company_name: formData.company_name,
-                package: parseInt(formData.package),
+                student_name: formData.student_name || null,
+                department: formData.department || null,
+                package: parseFloat(formData.package),
                 placement_year: parseInt(formData.placement_year),
                 is_featured: formData.is_featured
             };
@@ -46,7 +63,7 @@ const Placements = () => {
             if (response.success) {
                 setMessage({ type: 'success', text: 'Placement added successfully!' });
                 setDialogOpen(false);
-                setFormData({ student_id: '', company_name: '', package: '', placement_year: new Date().getFullYear(), is_featured: false });
+                setFormData({ student_id: '', company_name: '', student_name: '', department: '', package: '', placement_year: new Date().getFullYear(), is_featured: false });
                 loadPlacements();
             }
         } catch (error) {
@@ -72,24 +89,62 @@ const Placements = () => {
             ) : (
                 <Grid container spacing={3}>
                     {placements.map((p) => (
-                        <Grid item xs={12} sm={6} md={4} key={p.id}>
-                            <Card sx={{ background: 'rgba(238, 239, 224, 0.03)', border: '1px solid rgba(167, 193, 168, 0.15)', borderRadius: 3, transition: 'all 0.3s', '&:hover': { transform: 'translateY(-4px)', borderColor: 'rgba(129, 154, 145, 0.4)' } }}>
-                                <CardContent sx={{ p: 3 }}>
-                                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 2 }}>
-                                        <Avatar sx={{ bgcolor: '#819A91', color: '#EEEFE0' }}>{p.student?.full_name?.charAt(0) || 'S'}</Avatar>
-                                        <Box>
-                                            <Typography variant="h6" fontWeight="600" sx={{ color: '#EEEFE0' }}>{p.student?.full_name || 'Student'}</Typography>
-                                            <Typography variant="body2" sx={{ color: 'rgba(238, 239, 224, 0.5)' }}>{p.student?.department || 'N/A'}</Typography>
+                        <Grid item xs={12} sm={6} md={3} key={p.id}>
+                            <Card sx={{ 
+                                height: 190,
+                                display: 'flex',
+                                flexDirection: 'column',
+                                background: p.is_featured ? 'rgba(212, 165, 116, 0.05)' : 'rgba(238, 239, 224, 0.03)', 
+                                border: p.is_featured ? '1px solid rgba(212, 165, 116, 0.3)' : '1px solid rgba(167, 193, 168, 0.15)', 
+                                borderRadius: 3, 
+                                transition: 'all 0.3s', 
+                                position: 'relative',
+                                overflow: 'hidden',
+                                '&:hover': { transform: 'translateY(-4px)', borderColor: p.is_featured ? '#D4A574' : 'rgba(129, 154, 145, 0.4)' } 
+                            }}>
+                                <CardContent sx={{ p: 2, display: 'flex', flexDirection: 'column', height: '100%', boxSizing: 'border-box', '&:last-child': { pb: 2 } }}>
+                                    {p.is_featured && <Star sx={{ position: 'absolute', top: 10, right: 10, color: '#D4A574', fontSize: 16 }} />}
+                                    
+                                    {/* Header row: avatar + name/dept */}
+                                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 1.5 }}>
+                                        <Avatar sx={{ bgcolor: p.is_featured ? '#D4A574' : '#819A91', color: '#EEEFE0', width: 40, height: 40, fontSize: 16, flexShrink: 0 }}>
+                                            {(p.student_name || p.student?.full_name || 'S').charAt(0)}
+                                        </Avatar>
+                                        <Box sx={{ overflow: 'hidden', flex: 1, pr: p.is_featured ? 2 : 0 }}>
+                                            <Typography 
+                                                variant="body2" 
+                                                fontWeight="600" 
+                                                sx={{ color: '#EEEFE0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
+                                            >
+                                                {p.student_name || p.student?.full_name || 'Alumnus'}
+                                            </Typography>
+                                            <Typography 
+                                                variant="caption" 
+                                                sx={{ color: 'rgba(238, 239, 224, 0.5)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', display: 'block' }}
+                                            >
+                                                {p.department || p.student?.department || 'N/A'}
+                                            </Typography>
                                         </Box>
                                     </Box>
-                                    <Box sx={{ display: 'flex', justifyContent: 'space-between', p: 2, borderRadius: 2, background: 'rgba(129, 154, 145, 0.1)' }}>
-                                        <Box>
-                                            <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}><Business sx={{ fontSize: 16, color: '#A7C1A8' }} /><Typography variant="caption" sx={{ color: 'rgba(238, 239, 224, 0.5)' }}>Company</Typography></Box>
-                                            <Typography fontWeight="600" sx={{ color: '#EEEFE0' }}>{p.company_name}</Typography>
+
+                                    {/* Company + Package row */}
+                                    <Box sx={{ mt: 'auto', p: 1.5, borderRadius: 2, background: 'rgba(129, 154, 145, 0.1)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                        <Box sx={{ overflow: 'hidden', flex: 1 }}>
+                                            <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+                                                <Business sx={{ fontSize: 13, color: '#A7C1A8', flexShrink: 0 }} />
+                                                <Typography variant="caption" sx={{ color: 'rgba(238, 239, 224, 0.5)' }}>Company</Typography>
+                                            </Box>
+                                            <Typography 
+                                                variant="caption" 
+                                                fontWeight="600" 
+                                                sx={{ color: '#EEEFE0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', display: 'block' }}
+                                            >
+                                                {p.company_name}
+                                            </Typography>
                                         </Box>
-                                        <Box textAlign="right">
-                                            <Typography variant="caption" sx={{ color: 'rgba(238, 239, 224, 0.5)' }}>Package</Typography>
-                                            <Typography fontWeight="700" sx={{ color: '#6B8F71' }}>{formatPackage(p.package)}</Typography>
+                                        <Box textAlign="right" sx={{ flexShrink: 0, ml: 1 }}>
+                                            <Typography variant="caption" sx={{ color: 'rgba(238, 239, 224, 0.5)', display: 'block' }}>Package</Typography>
+                                            <Typography variant="caption" fontWeight="700" sx={{ color: '#6B8F71' }}>{formatPackage(p.package || 0)}</Typography>
                                         </Box>
                                     </Box>
                                 </CardContent>
@@ -104,10 +159,24 @@ const Placements = () => {
                 <DialogContent>
                     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, mt: 1 }}>
                         <TextField
-                            label="Student ID (optional)"
+                            label="Student ID or Enrollment Number (optional)"
                             value={formData.student_id}
                             onChange={(e) => setFormData({ ...formData, student_id: e.target.value })}
-                            placeholder="Leave empty if student not in system"
+                            placeholder="e.g., AB1234 or Valid UUID"
+                            sx={{ '& .MuiOutlinedInput-root': { '& fieldset': { borderColor: 'rgba(167, 193, 168, 0.3)' }, '&:hover fieldset': { borderColor: '#819A91' } }, '& .MuiInputLabel-root': { color: 'rgba(238, 239, 224, 0.6)' }, '& .MuiInputBase-input': { color: '#EEEFE0' } }}
+                        />
+                        <TextField
+                            label="Student Name"
+                            required={!formData.student_id}
+                            value={formData.student_name}
+                            onChange={(e) => setFormData({ ...formData, student_name: e.target.value })}
+                            sx={{ '& .MuiOutlinedInput-root': { '& fieldset': { borderColor: 'rgba(167, 193, 168, 0.3)' }, '&:hover fieldset': { borderColor: '#819A91' } }, '& .MuiInputLabel-root': { color: 'rgba(238, 239, 224, 0.6)' }, '& .MuiInputBase-input': { color: '#EEEFE0' } }}
+                        />
+                        <TextField
+                            label="Department"
+                            required={!formData.student_id}
+                            value={formData.department}
+                            onChange={(e) => setFormData({ ...formData, department: e.target.value })}
                             sx={{ '& .MuiOutlinedInput-root': { '& fieldset': { borderColor: 'rgba(167, 193, 168, 0.3)' }, '&:hover fieldset': { borderColor: '#819A91' } }, '& .MuiInputLabel-root': { color: 'rgba(238, 239, 224, 0.6)' }, '& .MuiInputBase-input': { color: '#EEEFE0' } }}
                         />
                         <TextField

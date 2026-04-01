@@ -33,6 +33,16 @@ module.exports = (sequelize) => {
             allowNull: false,
             comment: 'Company where student was placed'
         },
+        student_name: {
+            type: DataTypes.STRING(100),
+            allowNull: true,
+            comment: 'Manually entered student name (optional/fallback)'
+        },
+        department: {
+            type: DataTypes.STRING(100),
+            allowNull: true,
+            comment: 'Manually entered department (optional/fallback)'
+        },
         package: {
             type: DataTypes.DECIMAL(10, 2),
             allowNull: false,
